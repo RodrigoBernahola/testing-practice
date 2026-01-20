@@ -131,3 +131,51 @@ test("Should return an object", () => {
 test("Should return an object with information from the array", () => {
   expect(analyzeArray([1, 8, 3, 4, 2, 6])).toEqual({ average: 4, min: 1, max: 8, length: 6 });
 });
+
+function isLetter(char) {
+  return /[a-zA-Z]/.test(char);
+}
+
+function isUpperCase(char) {
+  return char === char.toUpperCase();
+}
+
+function getBaseCharCode(char) {
+  return isUpperCase(char) ? "A".charCodeAt(0) : "a".charCodeAt(0);
+}
+
+function shiftLetter(char, shift) {
+  const baseCode = getBaseCharCode(char);
+  const charCode = char.charCodeAt(0);
+  const position = charCode - baseCode;
+
+  const newPosition = (position + shift) % 26;
+  const newCharCode = baseCode + newPosition;
+
+  return String.fromCharCode(newCharCode);
+}
+
+function caesarCipher(string, shiftFactor = 3) {
+  let result = "";
+  const normalizedShift = ((shiftFactor % 26) + 26) % 26;
+  for (const char of string) {
+    if (isLetter(char)) {
+      result += shiftLetter(char, normalizedShift);
+    } else {
+      result += char;
+    }
+  }
+  return result;
+}
+
+test("Should return a string type", () => {
+  expect(typeof caesarCipher("")).toBe("string");
+});
+
+test("Should return abc", () => {
+  expect(caesarCipher("xyz", 3)).toBe("abc");
+});
+
+test("Should return string ciphered", () => {
+  expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+});
