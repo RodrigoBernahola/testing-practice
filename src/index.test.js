@@ -14,13 +14,96 @@ test("Capitalize function test", () => {
   expect(capitalize(string)).toBe("String of words");
 });
 
-// Tests for reverseString function
+//Tests for reverseString function
 
 function reverseString(string) {
-  return string;
+  let result = "";
+  let length = string.length;
+  if (length > 0) {
+    for (let i = length - 1; i >= 0; i--) {
+      result += string[i];
+    }
+  }
+
+  return result;
 }
+
+test("Should return empty string", () => {
+  expect(reverseString("")).toBe("");
+});
 
 test("Should return a string type", () => {
   let string = "String of words";
   expect(typeof reverseString(string)).toBe("string");
+});
+
+test("Should return 'String' reversed", () => {
+  let string = "String";
+  expect(reverseString(string)).toBe("gnirtS");
+});
+
+test("Should return 'String of words' reversed", () => {
+  let string = "String of words";
+  expect(reverseString(string)).toBe("sdrow fo gnirtS");
+});
+
+//Tests for calculator object
+
+class Calculator {
+  add(numberOne, numberTwo) {
+    return numberOne + numberTwo;
+  }
+
+  substract(numberOne, numberTwo) {
+    return numberOne - numberTwo;
+  }
+
+  divide(numberOne, numberTwo) {
+    if (numberTwo === 0) {
+      throw new Error("You can't divide by 0");
+    }
+
+    return numberOne / numberTwo;
+  }
+
+  multiply(numberOne, numberTwo) {
+    return numberOne * numberTwo;
+  }
+}
+
+test("Must be a calculator object", () => {
+  let calculatorObject = new Calculator();
+  expect(typeof calculatorObject).toBe("object");
+});
+
+test("Calculator object should add two numbers", () => {
+  let calculatorObject = new Calculator();
+  expect(calculatorObject.add(10, 10)).toBe(20);
+});
+
+test("Calculator object should substract two numbers", () => {
+  let calculatorObject = new Calculator();
+  expect(calculatorObject.substract(10, 10)).toBe(0);
+});
+
+test("Calculator object should substract two numbers (negative)", () => {
+  let calculatorObject = new Calculator();
+  expect(calculatorObject.substract(-10, -10)).toBe(0);
+});
+
+test("Calculator object should not divide by zero", () => {
+  let calculatorObject = new Calculator();
+  expect(() => {
+    calculatorObject.divide(10, 0);
+  }).toThrow("You can't divide by 0");
+});
+
+test("Calculator object should divide two numbers", () => {
+  let calculatorObject = new Calculator();
+  expect(calculatorObject.divide(10, 10)).toBe(1);
+});
+
+test("Calculator object should multiply two numbers", () => {
+  let calculatorObject = new Calculator();
+  expect(calculatorObject.multiply(10, 10)).toBe(100);
 });
