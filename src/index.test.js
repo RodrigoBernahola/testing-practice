@@ -107,3 +107,27 @@ test("Calculator object should multiply two numbers", () => {
   let calculatorObject = new Calculator();
   expect(calculatorObject.multiply(10, 10)).toBe(100);
 });
+
+//Tests for analyzeArray function
+
+function _getAverage(array) {
+  let sum = array.reduce((accum, current) => current + accum, 0);
+  return sum / array.length;
+}
+
+function analyzeArray(array) {
+  let result = {};
+  result.average = _getAverage(array);
+  result.min = Math.min(...array);
+  result.max = Math.max(...array);
+  result.length = array.length;
+  return result;
+}
+
+test("Should return an object", () => {
+  expect(typeof analyzeArray([1, 8, 3, 4, 2, 6])).toBe("object");
+});
+
+test("Should return an object with information from the array", () => {
+  expect(analyzeArray([1, 8, 3, 4, 2, 6])).toEqual({ average: 4, min: 1, max: 8, length: 6 });
+});
